@@ -1,5 +1,6 @@
 import TopNav from "@/components/TopNav";
 import WorkCards from "@/components/WorkCards";
+import SketchFlower from "@/components/SketchFlower";
 
 const resume = "/resume";
 const email = "aradhyas8@zohomailcloud.ca";
@@ -112,9 +113,10 @@ export default function PortfolioHome() {
       <main id="main" className="page">
         <section className="hero" id="top" aria-label="Introduction">
           <div className="hero-copy">
+            <p className="sketch-hello">hello, i&rsquo;m aradhya.</p>
             <p className="hero-location"><span className="live-dot" aria-hidden="true" /><span>Toronto, Canada</span><span className="hero-location-sep" aria-hidden="true">/</span><span>Now at Empire Life</span></p>
             <h1 className="hero-title">Software Engineer <span className="hero-title-sub">Building software from infrastructure to interface.</span></h1>
-            <p className="hero-about">Experience across identity infrastructure, backend systems, developer tooling, and product engineering.</p>
+            <p className="hero-about">I build identity systems, developer tools, and useful products.</p>
             <IconLinks full />
           </div>
           <HeroTower />
@@ -136,6 +138,8 @@ export default function PortfolioHome() {
         </section>
 
         <ContactSection />
+
+        <SketchFlower />
 
         <footer className="footer">
           <span>© 2026 Aradhya Singh</span>
