@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import PresentationSwitch from "@/components/PresentationSwitch";
 
 const resume = "/resume";
 
@@ -40,6 +41,7 @@ export default function TopNav({ archive = false, resumePage = false }: { archiv
   return (
     <header className="topnav" data-scrolled={scrolled}>
       <a className="topnav-name" href={archive ? "/" : "#top"}>Aradhya Singh</a>
+      <div className="topnav-actions">
       <nav aria-label="Sections">
         <ul className="topnav-links">
           {sections.map((s) => (
@@ -52,6 +54,8 @@ export default function TopNav({ archive = false, resumePage = false }: { archiv
           </li>
         </ul>
       </nav>
+      <PresentationSwitch />
+      </div>
     </header>
   );
 }

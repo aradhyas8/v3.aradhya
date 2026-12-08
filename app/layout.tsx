@@ -3,6 +3,7 @@ import RevealObserver from "@/components/RevealObserver";
 import "./globals.css";
 import "../tokens.css";
 import "./portfolio.css";
+import "./sketch.css";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -13,6 +14,16 @@ export const viewport: Viewport = {
 };
 
 const description = "Software engineer in Toronto. I build mobile products, document tools, and the services behind them.";
+
+const presentationBootstrap = `(function(){
+  var explicit=new URLSearchParams(location.search).get('view');
+  var view=explicit;
+  try {
+    if(view!=='sketch'&&view!=='studio') view=localStorage.getItem('portfolio-view');
+    if(explicit==='sketch'||explicit==='studio') localStorage.setItem('portfolio-view',explicit);
+  } catch(_) {}
+  document.documentElement.dataset.view=view==='sketch'?'sketch':'studio';
+})();`;
 
 export const metadata: Metadata = {
   // Absolute base for the share image; set NEXT_PUBLIC_SITE_URL if the site lives elsewhere.
@@ -34,8 +45,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        {/* Apply the saved presentation before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: presentationBootstrap }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=Geist:wght@300&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
