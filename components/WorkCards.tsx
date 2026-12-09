@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import CardMotion from "@/components/CardMotion";
 import LiveStats from "@/components/LiveStats";
 import { projects } from "@/components/projects";
+import { sketchProjects } from "@/components/sketch-content";
 
 type Link = { label: string; href: string };
 
@@ -175,15 +176,16 @@ function WorkCard({ name, desc, links, status, liveStats, stage }: CardItem) {
       <div className="work-cap">
         <div className="work-cap-top">
           <h3 className="work-name">{primary ? <a href={primary.href} {...ext(primary.href)}>{name}</a> : name}</h3>
+          {sketchProjects[name] && <span className="sketch-project-type">{sketchProjects[name].kind}</span>}
           {liveStats ? <LiveStats {...liveStats} /> : null}
           {status ? <span className="project-status"><span className="live-dot" aria-hidden="true" />{status}</span> : null}
         </div>
-        <p className="work-desc">{desc}</p>
+        <p className="work-desc"><span className="classic-copy">{desc}</span><span className="sketch-copy">{sketchProjects[name]?.description ?? desc}</span></p>
         <p className="work-links">
-          {links.map((l, idx) => (
+          {links.filter(l => l.href !== "#").map((l, idx) => (
             <Fragment key={l.label + l.href}>
               {idx > 0 && <span className="work-link-sep" aria-hidden="true">·</span>}
-              <a className="text-link" href={l.href} {...ext(l.href)}>
+              <a className={`text-link${l.href === primary?.href ? " work-primary-link" : ""}`} href={l.href} {...ext(l.href)}>
                 {l.label}
               </a>
             </Fragment>

@@ -1,5 +1,21 @@
 # Aradhya Singh — Portfolio Design (V4)
 
+## Sketch presentation
+
+The alternate handwritten presentation is an opt-in variant alongside the classic layout. Its current implementation in `app/sketch.css` and `app/sketch-refinement.css` is the visual authority for this variant.
+
+- Preserve the centered 582px outer column, warm paper, dark ink, and drawn dividers.
+- Handwriting carries the greeting, introduction, project names/descriptions, and experience. Neutral supporting type is limited to navigation, dates, compact actions, statistics, email, and dense résumé paragraphs.
+- Kalam Regular is the selected Sketch typeface. Patrick Hand and Caveat remain on the unlisted `/sketch-type` reference page; the normal portfolio has no font picker.
+- `?view=sketch` shares the handwritten view. The presentation preference persists in browser storage; unavailable storage must not break rendering. Earlier font-choice query parameters and saved font choices no longer change the selected typeface.
+- Type roles: greeting 30–36px; role/location 23px; introductory statement 21px; project name 27–28px; project description 20px/1.6; experience heading 26px; role 20px; supporting experience note 18px. All handwritten samples use genuine regular weight.
+- The introduction has one greeting, one profession/location line, and one short statement. Keep factual copy shared with the font comparison.
+- Project rows show a prominent name, a quiet category, one concise description, and a primary link distinguished from secondary links. Hide decorative product stages in this variant.
+- A geometric CN Tower signature has its own layout track beside the greeting. A Toronto skyline and waterline close the page. A hover-only broadcast/ripple is decorative and disabled by reduced-motion preferences.
+- Fonts are served locally as WOFF2, with their open-font licenses retained in `public/fonts`.
+
+The remaining sections document the classic presentation and earlier iterations; they do not override the Sketch-specific rules above.
+
 ## Intent
 A personal developer portfolio, about Aradhya first. Projects are evidence of the work, not the identity of the site. No metrics, traction, or invented claims; the résumé PDF carries the detail.
 

@@ -1,6 +1,7 @@
 import TopNav from "@/components/TopNav";
 import WorkCards from "@/components/WorkCards";
-import SketchFlower from "@/components/SketchFlower";
+import TorontoSignature from "@/components/TorontoSignature";
+import { sketchIntro } from "@/components/sketch-content";
 
 const resume = "/resume";
 const email = "aradhyas8@zohomailcloud.ca";
@@ -78,7 +79,7 @@ function ContactSection() {
       <div className="contact-body">
         <p className="contact-statement">Have something worth building? Say hello.</p>
         <div className="contact-foot">
-        <p className="body-copy">Open to engineering roles and interesting problems. Email is the quickest way to reach me.</p>
+        <p className="body-copy">Open to engineering roles and interesting problems. The best way to reach me is a quick email.</p>
         <a className="text-link contact-email" href={`mailto:${email}`}>{email}</a>
         <IconLinks />
         </div>
@@ -113,10 +114,14 @@ export default function PortfolioHome() {
       <main id="main" className="page">
         <section className="hero" id="top" aria-label="Introduction">
           <div className="hero-copy">
-            <p className="sketch-hello">hello, i&rsquo;m aradhya.</p>
             <p className="hero-location"><span className="live-dot" aria-hidden="true" /><span>Toronto, Canada</span><span className="hero-location-sep" aria-hidden="true">/</span><span>Now at Empire Life</span></p>
-            <h1 className="hero-title">Software Engineer <span className="hero-title-sub">Building software from infrastructure to interface.</span></h1>
-            <p className="hero-about">I build identity systems, developer tools, and useful products.</p>
+            <div className="intro-heading">
+              <h1 className="hero-title"><span className="classic-copy">Software Engineer <span className="hero-title-sub">Building software from infrastructure to interface.</span></span><span className="sketch-copy">{sketchIntro.greeting}</span></h1>
+              <TorontoSignature compact />
+            </div>
+            <p className="sketch-role">{sketchIntro.role}</p>
+            <p className="hero-about">{sketchIntro.description}</p>
+            <p className="sketch-now">currently at Empire Life.</p>
             <IconLinks full />
           </div>
           <HeroTower />
@@ -139,7 +144,7 @@ export default function PortfolioHome() {
 
         <ContactSection />
 
-        <SketchFlower />
+        <TorontoSignature />
 
         <footer className="footer">
           <span>© 2026 Aradhya Singh</span>
